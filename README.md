@@ -13,6 +13,12 @@ Penguin Escape is a single-player Arkanoid-style arcade game written in Intel 80
 
 The player controls a paddle to destroy 30 ice blocks and free the baby penguin's mother. Each destroyed block adds 10 points, and the game ends in victory at 300 points or in defeat when all three lives are lost.
 
+## Video demonstration
+
+[Watch the project presentation and gameplay on YouTube](https://youtu.be/3Mt1Fex3Nk8)
+
+The video covers gameplay, collision detection, power-ups, CGA graphics, PC Speaker sound, the main assembly procedures, and the technical challenges of the implementation.
+
 ## Screenshots
 
 | Main menu | Initial gameplay |
