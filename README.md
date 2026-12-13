@@ -59,26 +59,51 @@ During the double-ball effect, losing one ball does not deduct a life while the 
 
 ## Build and run
 
-### Requirements
+### Run the game (no assembly required)
 
-- DOSBox 0.74-3 or a compatible DOS emulator.
-- Microsoft Macro Assembler 5.00 (`MASM.EXE`).
-- DOS-compatible Microsoft Linker (`LINK.EXE`).
+The repository includes the compiled DOS executable, [`PENGUIN.EXE`](PENGUIN.EXE). It runs in [DOSBox](https://www.dosbox.com/); no assembler or linker is required to play.
 
-The assembler and linker are not distributed with this repository. They must be available in the mounted directory or on the DOS PATH.
-
-Download `PENGUIN.ASM`, place it in a folder such as `C:\PENGUIN`, and enter these commands in DOSBox. Adjust the host folder path to match your installation.
+Download or clone the repository and extract it to a folder such as `C:\PENGUIN`. In DOSBox, mount that folder and run:
 
 ```dos
 mount c C:\PENGUIN
 c:
 cycles 3000
+penguin.exe
+```
+
+Adjust the host folder path to match your installation. I tested the game in DOSBox 0.74-3 at 3000 CPU cycles with PC Speaker sound enabled.
+
+### Assemble from source
+
+To rebuild the game, use Microsoft Macro Assembler 5.00 (`MASM.EXE`) and a compatible DOS Microsoft Linker (`LINK.EXE`). These external tools are not distributed in this repository; use a legally obtained copy and make both programs available in the mounted folder or on the DOS PATH.
+
+Run the included build script:
+
+```dos
+build.bat
+penguin.exe
+```
+
+Alternatively, assemble and link manually:
+
+```dos
 masm penguin.asm;
 link penguin.obj;
 penguin.exe
 ```
 
-MASM produces `PENGUIN.OBJ`, and LINK produces `PENGUIN.EXE`. I tested the game in DOSBox at 3000 CPU cycles with PC Speaker sound enabled.
+MASM generates `PENGUIN.OBJ`, and LINK generates `PENGUIN.EXE`.
+
+### Repository structure
+
+| File | Purpose |
+| --- | --- |
+| [`PENGUIN.ASM`](PENGUIN.ASM) | Complete, documented 8086 assembly source |
+| [`PENGUIN.EXE`](PENGUIN.EXE) | Compiled DOS game |
+| [`BUILD.BAT`](BUILD.BAT) | Assembly and linking commands |
+| `assets/` | Screenshots captured during gameplay |
+| `README.md` | Project documentation |
 
 ## Technical implementation
 
